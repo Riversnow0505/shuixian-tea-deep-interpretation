@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>水仙 · 武夷岩茶当家花旦深度解读 · 创作者: River</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: #f5f0eb;
+    color: #2c2c2c;
+    padding: 16px 12px 40px;
+    line-height: 1.6;
+  }
+  .container { max-width: 780px; margin: 0 auto; }
+
+  .header {
+    text-align: center;
+    padding: 20px 0 16px;
+    border-bottom: 2px solid #4a7c6f;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2d5a4a;
+    letter-spacing: 2px;
+  }
+  .header h1 span { color: #4a7c6f; }
+  .header .sub {
+    font-size: 14px;
+    color: #6a8a7a;
+    margin-top: 4px;
+    font-style: italic;
+  }
+  .header .meta {
+    font-size: 12px;
+    color: #8a9a8a;
+    margin-top: 6px;
+  }
+  .header .meta span {
+    display: inline-block;
+    border: 1px solid #c4d4c4;
+    border-radius: 8px;
+    padding: 0 8px;
+    margin: 0 2px;
+  }
+
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #2d5a4a;
+    margin: 30px 0 14px;
+    padding-left: 10px;
+    border-left: 4px solid #4a7c6f;
+  }
+
+  /* ===== INTRO ===== */
+  .hero-card {
+    background: linear-gradient(135deg, #2d5a4a, #4a7c6f);
+    border-radius: 14px;
+    padding: 20px;
+    color: #f5f8f0;
+    margin-bottom: 16px;
+  }
+  .hero-card .big-text {
+    font-size: 28px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .hero-card .big-text em {
+    font-style: normal;
+    background: rgba(255,255,255,0.15);
+    padding: 0 8px;
+    border-radius: 6px;
+  }
+  .hero-card .stats {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+  .hero-card .stat-item {
+    text-align: center;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 8px 14px;
+    min-width: 80px;
+  }
+  .hero-card .stat-item .num {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .hero-card .stat-item .lbl {
+    font-size: 11px;
+    opacity: 0.8;
+  }
+
+  /* ===== TREE AGE LADDER ===== */
+  .age-ladder {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin: 16px 0 8px;
+  }
+  .age-track {
+    position: absolute;
+    left: 24px;
+    top: 20px;
+    bottom: 20px;
+    width: 4px;
+    background: linear-gradient(to bottom, #8aaa7a, #4a7c6f, #2d5a4a, #1a3a2a);
+    border-radius: 2px;
+  }
+  .age-step {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    padding: 6px 0;
+    position: relative;
+    z-index: 1;
+  }
+  .age-dot-col {
+    width: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .age-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid;
+    background: #fff;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .age-dot-l1 { border-color: #8aaa7a; }
+  .age-dot-l2 { border-color: #4a7c6f; }
+  .age-dot-l3 { border-color: #2d5a4a; }
+  .age-dot-l4 { border-color: #1a3a2a; background: #1a3a2a; }
+
+  .age-body {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #dde8dd;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .age-body .row1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .age-body .lvl-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2d5a4a;
+  }
+  .age-body .lvl-tag {
+    font-size: 10px;
+    padding: 1px 8px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .age-body .lvl-years {
+    font-size: 12px;
+    color: #6a8a7a;
+  }
+  .age-body .lvl-desc {
+    font-size: 13px;
+    color: #4a5a4a;
+    margin-top: 6px;
+    line-height: 1.6;
+  }
+  .age-body .lvl-aroma {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .age-body .lvl-aroma span {
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    border: 1px solid #dde8dd;
+  }
+
+  /* ===== FLAVOR WHEEL ===== */
+  .aroma-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .aroma-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    border: 1px solid #e0e8e0;
+    transition: all 0.2s;
+  }
+  .aroma-card:active { transform: scale(0.97); }
+  .aroma-card .emoji { font-size: 28px; }
+  .aroma-card .a-name { font-size: 14px; font-weight: 700; color: #2d5a4a; margin: 4px 0 2px; }
+  .aroma-card .a-desc { font-size: 11px; color: #6a7a6a; line-height: 1.4; }
+  .aroma-card .a-rank {
+    display: inline-block;
+    font-size: 10px;
+    padding: 1px 8px;
+    border-radius: 8px;
+    margin-top: 6px;
+  }
+
+  /* ===== TREE AGE × FLAVOR MATRIX ===== */
+  .evolution-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 8px;
+    border: 1px solid #e0e8e0;
+  }
+  .evolution-box svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* ===== COMPARISON TABLE ===== */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-top: 10px;
+  }
+  .table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 480px;
+  }
+  .table-wrap th {
+    background: #2d5a4a;
+    color: #f5f8f0;
+    padding: 10px 8px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .table-wrap th:first-child { border-radius: 10px 0 0 0; }
+  .table-wrap th:last-child { border-radius: 0 10px 0 0; }
+  .table-wrap td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid #e0e8e0;
+    background: #fff;
+    vertical-align: middle;
+  }
+  .table-wrap .label-cell {
+    font-weight: 600;
+    color: #2d5a4a;
+    background: #f0f5ec;
+    text-align: left;
+    min-width: 60px;
+  }
+  .table-wrap .highlight-row td { background: #f5faf2; }
+
+  /* ===== FLAVOR EVOLUTION CURVE ===== */
+  .curve-box {
+    background: #fafcf8;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 10px;
+    text-align: center;
+  }
+  .curve-box svg { max-width: 100%; height: auto; }
+
+  /* ===== INSIGHT CARDS ===== */
+  .insight {
+    background: #f0f5ec;
+    border-left: 4px solid #4a7c6f;
+    border-radius: 0 10px 10px 0;
+    padding: 12px 14px;
+    margin: 14px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #2a4a3a;
+  }
+  .insight .label {
+    font-size: 10px;
+    color: #4a7c6f;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .tip-box {
+    background: #fff;
+    border: 1px solid #d4e0d4;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 8px 0;
+  }
+  .tip-box .tip-title {
+    font-weight: 700;
+    color: #2d5a4a;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+  .tip-box ul {
+    list-style: none;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .tip-box ul li::before { content: "🍃 "; }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    color: #8a9a8a;
+    margin-top: 36px;
+    border-top: 1px solid #d4e0d4;
+    padding-top: 16px;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 10px 8px 30px; }
+    .header h1 { font-size: 22px; }
+    .hero-card .big-text { font-size: 22px; }
+    .aroma-grid { grid-template-columns: 1fr 1fr; }
+    .age-dot-col { width: 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <h1>🍃 <span>水仙</span> · 深度解读</h1>
+    <div class="sub">「醇不过水仙」—— 岩茶中最温润的当家花旦</div>
+    <div class="meta"><span>📅 2026-06-20 · 武夷山旅途中制</span> <span>创作者: River</span></div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero-card">
+    <div class="big-text">
+      「<em>醇</em>不过水仙」
+    </div>
+    <div style="text-align:center;font-size:14px;opacity:0.9;">
+      水仙是岩茶里最"亲民"的品种——不挑人、不挑场合、怎么泡都好喝。但深入之后，你会发现它藏着岩茶世界最深的时间哲学。
+    </div>
+    <div class="stats">
+      <div class="stat-item">
+        <div class="num">170亿</div>
+        <div class="lbl">岩茶全产业链</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">~30%</div>
+        <div class="lbl">水仙产量占比</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">100年+</div>
+        <div class="lbl">树龄天花板</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 1. 水仙是谁 ===== -->
+  <div class="section-title">🧬 水仙是谁？</div>
+
+  <div class="insight">
+    <span class="label">一句话定位</span><br>
+    水仙是<strong>无性系茶树品种</strong>，原产于福建建阳，引入武夷山后<strong>完美适配岩茶工艺</strong>，成为岩茶两大当家品种之一。树龄越大越值钱——这是水仙区别于其他品种最核心的特征。
+  </div>
+
+  <div style="background:#fff;border-radius:12px;padding:16px;border:1px solid #e0e8e0;">
+    <div style="font-weight:600;color:#2d5a4a;margin-bottom:6px;">水仙的三重身份</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+      <div style="background:#f0f5ec;border-radius:8px;padding:10px;text-align:center;">
+        <div style="font-size:20px;margin-bottom:2px;">🌿</div>
+        <div style="font-size:12px;font-weight:600;color:#2d5a4a;">品种身份</div>
+        <div style="font-size:11px;color:#6a7a6a;">无性系良种<br>中叶种，叶片肥厚</div>
+      </div>
+      <div style="background:#f0f5ec;border-radius:8px;padding:10px;text-align:center;">
+        <div style="font-size:20px;margin-bottom:2px;">🍵</div>
+        <div style="font-size:12px;font-weight:600;color:#2d5a4a;">工艺身份</div>
+        <div style="font-size:11px;color:#6a7a6a;">岩茶工艺当家<br>中火焙最佳</div>
+      </div>
+      <div style="background:#f0f5ec;border-radius:8px;padding:10px;text-align:center;">
+        <div style="font-size:20px;margin-bottom:2px;">⏳</div>
+        <div style="font-size:12px;font-weight:600;color:#2d5a4a;">时间身份</div>
+        <div style="font-size:11px;color:#6a7a6a;">树龄越老越醇<br>"越老越妖"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2. 树龄等级 ===== -->
+  <div class="section-title">🌳 树龄等级 · 水仙的核心密码</div>
+
+  <div class="insight">
+    <span class="label">🎯 底层逻辑</span><br>
+    水仙是岩茶里<strong>唯一一个按树龄定价的品种</strong>。肉桂看山场（种在哪里），水仙看树龄（长了多久）。同一块地的水仙，普通树龄和百年老枞，价格能差<strong>10-20倍</strong>。以下是从入门到顶级的完整阶梯：
+  </div>
+
+  <div class="age-ladder">
+    <!-- Level 1 -->
+    <div class="age-step">
+      <div class="age-dot-col">
+        <div class="age-dot age-dot-l1"></div>
+      </div>
+      <div class="age-body">
+        <div class="row1">
+          <span class="lvl-name">🌱 普通水仙</span>
+          <span class="lvl-tag" style="background:#e0f0e0;color:#3a7a4a;">入门级</span>
+        </div>
+        <div class="lvl-years">树龄：1～30年</div>
+        <div class="lvl-desc">
+          树龄小，香气以<strong>清雅的兰花香</strong>为主，汤感清爽但偏薄，醇厚度不够。优点是好入口、不挑人，价格亲民。
+        </div>
+        <div class="lvl-aroma">
+          <span style="background:#f0f8f0;color:#3a7a4a;">🌺 兰花香</span>
+          <span style="background:#f8f8f0;color:#7a7a3a;">🍚 糙米香</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level 2 -->
+    <div class="age-step">
+      <div class="age-dot-col">
+        <div class="age-dot age-dot-l2"></div>
+      </div>
+      <div class="age-body">
+        <div class="row1">
+          <span class="lvl-name">🌿 高枞水仙</span>
+          <span class="lvl-tag" style="background:#c8e0c8;color:#2a5a3a;">进阶级</span>
+        </div>
+        <div class="lvl-years">树龄：30～50年</div>
+        <div class="lvl-desc">
+          树龄进入中年，茶汤开始出现<strong>"枞味"</strong>的雏形。最明显的标志是<strong>青苔味</strong>——茶树树干的苔藓植物带来的湿润感、森林气息。兰花香依然在，但多了一层"底味"。
+        </div>
+        <div class="lvl-aroma">
+          <span style="background:#f0f8f0;color:#3a7a4a;">🌺 兰花香</span>
+          <span style="background:#e8f0e0;color:#4a6a3a;">🪨 青苔味初现</span>
+          <span style="background:#f8f8f0;color:#7a7a3a;">🍚 糙米香</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level 3 -->
+    <div class="age-step">
+      <div class="age-dot-col">
+        <div class="age-dot age-dot-l3"></div>
+      </div>
+      <div class="age-body" style="border-color:#4a7c6f;background:#f5faf2;">
+        <div class="row1">
+          <span class="lvl-name">🌳 老枞水仙</span>
+          <span class="lvl-tag" style="background:#4a7c6f;color:#fff;">高级 · 核心价值</span>
+        </div>
+        <div class="lvl-years">树龄：50～80年</div>
+        <div class="lvl-desc">
+          <strong>水仙的灵魂所在。</strong>枞味完全成型，青苔味、木质香、粽叶香三香交融。茶汤<strong>极其醇厚顺滑</strong>，入口有"含了一口糯汤"的感觉。回甘悠长，喉韵深。这个级别的水仙，已经超越了"好喝"的范畴，进入了"品"的层面。
+        </div>
+        <div class="lvl-aroma">
+          <span style="background:#e0f0e0;color:#2a6a3a;">🪨 青苔味 ❨主❩</span>
+          <span style="background:#e8e8d0;color:#5a5a2a;">🪵 木质香</span>
+          <span style="background:#e0f0e8;color:#2a5a4a;">🎋 粽叶香</span>
+          <span style="background:#f0f0d8;color:#7a6a2a;">🍚 糙米香</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level 4 -->
+    <div class="age-step">
+      <div class="age-dot-col">
+        <div class="age-dot age-dot-l4"></div>
+      </div>
+      <div class="age-body" style="border-color:#1a3a2a;background:#edf5ea;">
+        <div class="row1">
+          <span class="lvl-name">🏆 百年老枞</span>
+          <span class="lvl-tag" style="background:#1a3a2a;color:#f5f8f0;">殿堂级</span>
+        </div>
+        <div class="lvl-years">树龄：100年以上</div>
+        <div class="lvl-desc">
+          <strong>岩茶中的活化石。</strong>极其稀少，全武夷山存量有限。枞味达到了极致——既有老木头的深沉木质香，又有岁月沉淀的"陈韵"。茶汤<strong>浓稠如米汤</strong>，入口即化，回味无穷。喝一泡少一泡，按泡计价，数百至上千元一泡。
+        </div>
+        <div class="lvl-aroma">
+          <span style="background:#d0e0d0;color:#1a4a2a;">🪵 木质香 ❨主❩</span>
+          <span style="background:#d0d8c8;color:#3a4a2a;">🏺 陈韵</span>
+          <span style="background:#d8e8d0;color:#2a5a3a;">🪨 青苔味</span>
+          <span style="background:#e0e8d8;color:#4a5a3a;">🎋 粽叶香</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3. 风味雷达对比 ===== -->
+  <div class="section-title">📊 不同等级水仙 · 风味雷达对比</div>
+
+  <div class="curve-box">
+    <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+      <!-- 普通水仙 (light green) -->
+      <polygon points="230,260 340,220 370,160 340,100 230,80 120,100 90,160 120,220"
+               fill="rgba(100,160,100,0.15)" stroke="#8aaa7a" stroke-width="2" stroke-dasharray="6,3"/>
+      <!-- 高枞水仙 (medium green) -->
+      <polygon points="230,250 330,200 360,140 320,70 230,50 140,70 100,140 130,200"
+               fill="rgba(60,120,90,0.15)" stroke="#4a7c6f" stroke-width="2"/>
+      <!-- 老枞水仙 (dark green, thick) -->
+      <polygon points="230,240 320,180 350,120 300,50 230,30 160,50 110,120 140,180"
+               fill="rgba(30,80,60,0.12)" stroke="#2d5a4a" stroke-width="2.5"/>
+      <!-- 百年老枞 (deepest) -->
+      <polygon points="230,230 310,170 340,100 290,40 230,20 170,40 120,100 150,170"
+               fill="rgba(20,50,35,0.10)" stroke="#1a3a2a" stroke-width="2.5" stroke-dasharray="4,2"/>
+
+      <!-- Axis labels -->
+      <text x="230" y="278" text-anchor="middle" font-size="11" fill="#2d5a4a" font-weight="600">醇厚度</text>
+      <text x="380" y="228" text-anchor="middle" font-size="11" fill="#2d5a4a" font-weight="600">兰花香</text>
+      <text x="390" y="160" text-anchor="middle" font-size="11" fill="#2d5a4a" font-weight="600">枞味</text>
+      <text x="340" y="42" text-anchor="middle" font-size="11" fill="#2d5a4a" font-weight="600">木质香</text>
+      <text x="230" y="14" text-anchor="middle" font-size="11" fill="#2d5a4a" font-weight="600">喉韵</text>
+      <text x="80" y="42" text-anchor="middle" font-size="11" fill="#2d5a4a" font-weight="600">回甘</text>
+      <text x="70" y="160" text-anchor="middle" font-size="11" fill="#2d5a4a" font-weight="600">清甜</text>
+      <text x="90" y="228" text-anchor="middle" font-size="11" fill="#2d5a4a" font-weight="600">顺滑度</text>
+
+      <!-- Legend -->
+      <rect x="40" y="280" width="12" height="8" rx="2" fill="none" stroke="#8aaa7a" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <text x="56" y="288" font-size="9" fill="#6a7a6a">普通水仙</text>
+      <rect x="120" y="280" width="12" height="8" rx="2" fill="none" stroke="#4a7c6f" stroke-width="1.5"/>
+      <text x="136" y="288" font-size="9" fill="#6a7a6a">高枞水仙</text>
+      <rect x="210" y="280" width="12" height="8" rx="2" fill="none" stroke="#2d5a4a" stroke-width="2"/>
+      <text x="226" y="288" font-size="9" fill="#6a7a6a">老枞水仙</text>
+      <rect x="310" y="280" width="12" height="8" rx="2" fill="none" stroke="#1a3a2a" stroke-width="2" stroke-dasharray="4,2"/>
+      <text x="326" y="288" font-size="9" fill="#6a7a6a">百年老枞</text>
+    </svg>
+  </div>
+
+  <div style="text-align:center;font-size:12px;color:#6a7a6a;margin-top:2px;">
+    ⬆️ 从外到内：普通水仙 → 高枞 → 老枞 → 百年老枞，每一维都在提升
+  </div>
+
+  <!-- ===== 4. 香型全解 ===== -->
+  <div class="section-title">👃 水仙的五种香型 · 完整解读</div>
+
+  <div class="insight">
+    <span class="label">🎯 核心框架</span><br>
+    水仙的香气不是"一种香"，而是<strong>一个香气演变序列</strong>——随着树龄增长、存放时间延长，香型会从"花香"逐步过渡到"苔香"再过渡到"木香"。业内称之为：<strong>"花→苔→木"</strong>三步曲。
+  </div>
+
+  <div class="aroma-grid">
+    <div class="aroma-card">
+      <div class="emoji">🌺</div>
+      <div class="a-name">兰花香</div>
+      <div class="a-desc">水仙的标志性香型。清幽、高雅，像春兰花开时的淡雅气息。以"空谷幽兰"形容最为贴切。</div>
+      <span class="a-rank" style="background:#e8f5e9;color:#2e7d32;">普通水仙为主</span>
+    </div>
+    <div class="aroma-card">
+      <div class="emoji">🪨</div>
+      <div class="a-name">青苔味</div>
+      <div class="a-desc">老树树干上附生的苔藓植物带来的"湿润森林感"。像雨后推开老屋木门，扑面而来的那股青苔气息。</div>
+      <span class="a-rank" style="background:#c8e6c9;color:#1b5e20;">高枞～老枞核心</span>
+    </div>
+    <div class="aroma-card">
+      <div class="emoji">🪵</div>
+      <div class="a-name">木质香</div>
+      <div class="a-desc">老枞水仙的灵魂香气。像走进老家具店，或者翻开一本旧书的味道——深沉、稳重、有厚度。</div>
+      <span class="a-rank" style="background:#a5d6a7;color:#0d3b0d;">老枞以上核心</span>
+    </div>
+    <div class="aroma-card">
+      <div class="emoji">🎋</div>
+      <div class="a-name">粽叶香</div>
+      <div class="a-desc">类似端午粽叶的清香，带着一丝竹叶的甜意。主要出现在老枞水仙的尾韵和冷香中。</div>
+      <span class="a-rank" style="background:#e0f0e8;color:#2a5a4a;">老枞～百年老枞</span>
+    </div>
+    <div class="aroma-card">
+      <div class="emoji">🍚</div>
+      <div class="a-name">糙米香</div>
+      <div class="a-desc">类似刚煮熟的糙米饭的温暖谷香。出现在中火焙水仙中，尤其在茶汤冷却后最明显。</div>
+      <span class="a-rank" style="background:#fff8e1;color:#827717;">中火水仙通有</span>
+    </div>
+    <div class="aroma-card">
+      <div class="emoji">🏺</div>
+      <div class="a-name">陈韵</div>
+      <div class="a-desc">不是单一香气，而是"岁月感"。像走进一间百年老茶仓的气味——沉稳、内敛、有年代感。百年老枞独有。</div>
+      <span class="a-rank" style="background:#1a3a2a;color:#f5f8f0;">百年老枞独有</span>
+    </div>
+  </div>
+
+  <!-- ===== 5. 香气演变曲线 ===== -->
+  <div class="section-title">📈 香气演变曲线 · 从花到木的时间之旅</div>
+
+  <div class="curve-box">
+    <svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Background zones -->
+      <rect x="0" y="0" width="100" height="180" fill="rgba(200,230,200,0.15)" rx="4"/>
+      <rect x="100" y="0" width="120" height="180" fill="rgba(160,200,160,0.12)" rx="4"/>
+      <rect x="220" y="0" width="140" height="180" fill="rgba(80,140,100,0.10)" rx="4"/>
+      <rect x="360" y="0" width="120" height="180" fill="rgba(30,80,50,0.08)" rx="4"/>
+
+      <!-- Zone labels -->
+      <text x="50" y="26" text-anchor="middle" font-size="10" fill="#4a7c6f" font-weight="600">普通水仙</text>
+      <text x="160" y="26" text-anchor="middle" font-size="10" fill="#4a7c6f" font-weight="600">高枞水仙</text>
+      <text x="290" y="26" text-anchor="middle" font-size="10" fill="#4a7c6f" font-weight="600">老枞水仙</text>
+      <text x="420" y="26" text-anchor="middle" font-size="10" fill="#4a7c6f" font-weight="600">百年老枞</text>
+
+      <!-- X-axis -->
+      <line x1="0" y1="180" x2="480" y2="180" stroke="#ccc" stroke-width="1"/>
+      <text x="480" y="195" text-anchor="end" font-size="9" fill="#999">树龄增长 →</text>
+
+      <!-- Y-axis -->
+      <line x1="0" y1="30" x2="0" y2="180" stroke="#ccc" stroke-width="1"/>
+      <text x="-8" y="18" text-anchor="start" font-size="9" fill="#999">香气浓度 →</text>
+
+      <!-- Curve 1: 兰花香 (declining) -->
+      <path d="M0,50 C40,50 80,55 100,70 C120,90 160,130 220,160 C260,170 320,175 360,178"
+            fill="none" stroke="#7ab87a" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="30" y="44" font-size="10" fill="#7ab87a" font-weight="600">🌺 兰花香</text>
+
+      <!-- Curve 2: 青苔味 (bell curve) -->
+      <path d="M0,175 C40,175 80,170 100,150 C120,120 160,70 200,60 C240,55 280,60 320,90 C340,110 360,140 380,170"
+            fill="none" stroke="#4a9a6a" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="140" y="56" font-size="10" fill="#4a9a6a" font-weight="600">🪨 青苔味</text>
+
+      <!-- Curve 3: 木质香 (rising) -->
+      <path d="M0,178 C40,178 80,178 100,175 C140,170 180,155 220,120 C260,85 300,55 360,40 C400,35 440,35 480,35"
+            fill="none" stroke="#2d5a4a" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="340" y="34" font-size="10" fill="#2d5a4a" font-weight="600">🪵 木质香</text>
+
+      <!-- Key marker -->
+      <circle cx="100" cy="150" r="4" fill="#4a9a6a"/>
+      <text x="100" y="164" text-anchor="middle" font-size="9" fill="#4a7c6f">枞味萌芽</text>
+      <circle cx="220" cy="120" r="4" fill="#2d5a4a"/>
+      <text x="220" y="112" text-anchor="middle" font-size="9" fill="#2d5a4a">枞味巅峰</text>
+    </svg>
+  </div>
+  <div style="text-align:center;font-size:12px;color:#6a7a6a;margin-top:2px;">
+    🌸 兰花香逐渐减弱 → 🪨 青苔味先升后降（枞味巅峰在老枞阶段）→ 🪵 木质香持续上升
+  </div>
+
+  <!-- ===== 6. 完整对比表 ===== -->
+  <div class="section-title">📋 四个等级 · 一表看懂</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="min-width:60px;"></th>
+          <th>普通水仙</th>
+          <th>高枞水仙</th>
+          <th>老枞水仙</th>
+          <th>百年老枞</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label-cell">树龄</td>
+          <td>&lt; 30年</td>
+          <td>30～50年</td>
+          <td>50～80年</td>
+          <td>100年 +</td>
+        </tr>
+        <tr>
+          <td class="label-cell">市场定位</td>
+          <td>日常口粮</td>
+          <td>进阶品鉴</td>
+          <td>高端享受</td>
+          <td>殿堂级藏品</td>
+        </tr>
+        <tr>
+          <td class="label-cell">价格参考</td>
+          <td>80～200元/斤</td>
+          <td>200～500元/斤</td>
+          <td>500～2000元/斤</td>
+          <td>按泡卖<br>300～2000元/泡</td>
+        </tr>
+        <tr>
+          <td class="label-cell">主香型</td>
+          <td>🌺 兰花香</td>
+          <td>🌺🪨 兰花香+青苔味</td>
+          <td>🪨🪵 青苔味+木质香</td>
+          <td>🪵🏺 木质香+陈韵</td>
+        </tr>
+        <tr>
+          <td class="label-cell">汤感</td>
+          <td>清爽偏薄</td>
+          <td>有一定厚度</td>
+          <td>醇厚如糯汤</td>
+          <td>浓稠似米汤</td>
+        </tr>
+        <tr>
+          <td class="label-cell">喉韵</td>
+          <td>浅、短</td>
+          <td>有一定深度</td>
+          <td>深、悠长</td>
+          <td>极深、回味久久</td>
+        </tr>
+        <tr>
+          <td class="label-cell">耐泡度</td>
+          <td>6～8泡</td>
+          <td>8～10泡</td>
+          <td>10～15泡</td>
+          <td>15泡以上</td>
+        </tr>
+        <tr>
+          <td class="label-cell">适饮人群</td>
+          <td>入门首选</td>
+          <td>想进阶的人</td>
+          <td>老茶客、品鉴者</td>
+          <td>发烧友、收藏家</td>
+        </tr>
+        <tr>
+          <td class="label-cell">稀缺性</td>
+          <td>不稀缺</td>
+          <td>中等</td>
+          <td>稀缺</td>
+          <td>极其稀少</td>
+        </tr>
+        <tr style="border-bottom:2px solid #4a7c6f;">
+          <td class="label-cell">一句话</td>
+          <td style="color:#5a8a5a;">喝着玩</td>
+          <td style="color:#4a7c6f;">开始懂了</td>
+          <td style="color:#2d5a4a;font-weight:600;">这才是水仙</td>
+          <td style="color:#1a3a2a;font-weight:700;">喝一泡少一泡</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== 7. 行业内幕 ===== -->
+  <div class="section-title">🧠 行业内不说的水仙秘密</div>
+
+  <div class="insight">
+    <span class="label">💡 潜规则 #1 · "老枞"的水有多深？</span><br>
+    市面上标"老枞水仙"的茶，真正树龄50年以上的<strong>可能不到10%</strong>。很多商家把普通水仙用"高火焙"做出焦糖味，冒充老枞的"木质香"——区分方法是：老枞的木质香是<strong>自然、清透、有生命感</strong>的，高火焙的"木味"是沉闷的、焦糊的。
+  </div>
+
+  <div class="insight">
+    <span class="label">💡 潜规则 #2 · "枞味"到底是什么？</span><br>
+    业内对"枞味"的共识是三个字：<strong>"苔、木、粽"</strong>——青苔味、木质香、粽叶香。三者齐全才是真正的老枞味。只有青苔味没有木质香，说明树龄还不够老。另外，枞味有一个关键特征：<strong>冷汤比热汤更明显</strong>。茶放凉了之后，枞味完全释放，好喝到舔杯底。
+  </div>
+
+  <div class="insight">
+    <span class="label">💡 潜规则 #3 · 水仙和肉桂的一个核心区别</span><br>
+    肉桂的香气在<strong>前3泡就全部释放</strong>了，后面越来越淡。水仙<strong>越泡越有味道</strong>——前几泡是花香，中间几泡枞味出来，最后尾水是清甜的木香。所以水仙比肉桂耐泡得多，也是这个原因。
+  </div>
+
+  <div class="insight">
+    <span class="label">💡 潜规则 #4 · 正岩水仙 vs 外山水仙</span><br>
+    正岩水仙的"岩韵"体现为：茶汤有<strong>矿物感</strong>和<strong>收敛感</strong>（喝完口腔收紧再化开），外山水仙则偏"水"，只有甜味没有骨感。"岩韵"在口腔中的表现，老茶客称之为"咬舌感"——不是真的咬，而是一种茶汤有"分量"的触感。
+  </div>
+
+  <!-- ===== 8. 购买指南 ===== -->
+  <div class="section-title">🎯 在武夷山买水仙 · 实操指南</div>
+
+  <div class="tip-box">
+    <div class="tip-title">🥇 不同预算的推荐</div>
+    <ul>
+      <li><strong>100-200元/斤</strong> → 买普通水仙，注意别买外山高火焙的（焦味重），选半岩中火焙的最稳</li>
+      <li><strong>300-500元/斤</strong> → 可以买到不错的高枞水仙，兰花香+淡淡的青苔味，性价比最高的档位</li>
+      <li><strong>500-1000元/斤</strong> → 入门级老枞水仙，开始体验真正的"枞味"，建议在靠谱茶店试喝后买</li>
+      <li><strong>1000元+/斤 或按泡卖</strong> → 正经老枞水仙或百年老枞，别在景区路边摊买，去天心村或星村的茶农家里试</li>
+    </ul>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-title">🔍 如何辨别老枞真假？</div>
+    <ul>
+      <li><strong>看叶底</strong>：老枞水仙的叶底肥厚、柔软、有弹性，颜色均匀；假老枞叶底薄、硬、焦边</li>
+      <li><strong>闻冷香</strong>：老枞水仙冷后的杯底香持久且清透，假老枞冷后杯底有焦味或酸味</li>
+      <li><strong>喝尾水</strong>：老枞水仙泡到第8-10泡，汤色变浅但甜度极高，还有清晰的木质甜香；假老枞后面几泡就"水"了</li>
+      <li><strong>看价格</strong>：200元一斤的"老枞水仙"——的，别信</li>
+    </ul>
+  </div>
+
+  <!-- ===== 9. 总结 ===== -->
+  <div class="section-title">📖 一页总结</div>
+
+  <div style="background:#fff;border-radius:12px;padding:16px;border:2px solid #4a7c6f;">
+    <div style="text-align:center;margin-bottom:10px;">
+      <span style="font-size:36px;">🍃</span>
+      <div style="font-size:16px;font-weight:700;color:#2d5a4a;margin-top:4px;">水仙 · 核心记忆点</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div style="background:#f0f5ec;border-radius:8px;padding:10px;text-align:center;">
+        <div style="font-weight:700;color:#2d5a4a;font-size:13px;">🌳 看树龄</div>
+        <div style="font-size:11px;color:#6a7a6a;">树龄决定等级和价格<br>老枞 > 高枞 > 普通</div>
+      </div>
+      <div style="background:#f0f5ec;border-radius:8px;padding:10px;text-align:center;">
+        <div style="font-weight:700;color:#2d5a4a;font-size:13px;">👃 闻香型</div>
+        <div style="font-size:11px;color:#6a7a6a;">"花→苔→木"三阶<br>树龄越大香气越深沉</div>
+      </div>
+      <div style="background:#f0f5ec;border-radius:8px;padding:10px;text-align:center;">
+        <div style="font-weight:700;color:#2d5a4a;font-size:13px;">🍵 品汤感</div>
+        <div style="font-size:11px;color:#6a7a6a;">"醇不过水仙"<br>越老越醇厚、越顺滑</div>
+      </div>
+      <div style="background:#f0f5ec;border-radius:8px;padding:10px;text-align:center;">
+        <div style="font-weight:700;color:#2d5a4a;font-size:13px;">💰 看价格</div>
+        <div style="font-size:11px;color:#6a7a6a;">普通80/斤→老枞按泡卖<br>差10-20倍</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid #d4e0d4;font-size:13px;color:#3a5a4a;">
+      岩茶入门从水仙开始，岩茶进阶从老枞水仙开始。<br>
+      <strong>肉桂喝的是一个"爽"字，水仙喝的是一个"醇"字。</strong>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-note">
+    创作者: River · 📅 2026-06-20 · 武夷山旅途中 <br>
+    本文仅供学习参考，口味是很私人的事，喝到自己喜欢的才是最好的 🍵
+  </div>
+
+</div>
+</body>
+</html>
